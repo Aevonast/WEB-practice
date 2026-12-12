@@ -1,0 +1,101 @@
+{
+  "info": {
+    "name": "Практика C#. Резервный API пользователей",
+    "description": "Сценарий создания и получения пользователей на DummyJSON, когда сервис из задания недоступен.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Создать пользователя Alex Practice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Alex\",\n  \"lastName\": \"Practice\",\n  \"age\": 24\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "https://dummyjson.com/users/add"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Создание Alex Practice подтверждено', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const user = pm.response.json();",
+              "    pm.expect(user.id).to.be.a('number');",
+              "    pm.expect(user.firstName).to.eql('Alex');",
+              "    pm.expect(user.lastName).to.eql('Practice');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Создать пользователя Nina Practice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"firstName\": \"Nina\",\n  \"lastName\": \"Practice\",\n  \"age\": 28\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "https://dummyjson.com/users/add"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Создание Nina Practice подтверждено', function () {",
+              "    pm.response.to.have.status(201);",
+              "    const user = pm.response.json();",
+              "    pm.expect(user.id).to.be.a('number');",
+              "    pm.expect(user.firstName).to.eql('Nina');",
+              "    pm.expect(user.lastName).to.eql('Practice');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить список пользователей",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "https://dummyjson.com/users?limit=5&select=id,firstName,lastName,age"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Получена первая страница списка', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.users).to.be.an('array').with.lengthOf(5);",
+              "    pm.expect(response.total).to.be.at.least(response.users.length);",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

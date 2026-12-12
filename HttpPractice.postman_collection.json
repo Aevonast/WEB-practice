@@ -1,0 +1,126 @@
+{
+  "info": {
+    "name": "Практика C#. HTTP",
+    "description": "Получение курсов на фиксированную дату, создание двух демонстрационных сотрудников и получение списка сотрудников.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Курсы ЦБ. 14 января 2025",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/xml, text/xml" }
+        ],
+        "url": "https://www.cbr.ru/scripts/XML_daily.asp?date_req=14/01/2025"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Курсы получены за указанную дату', function () {",
+              "    pm.response.to.have.status(200);",
+              "    pm.expect(pm.response.text()).to.match(/<ValCurs\\s+Date=\"14\\.01\\.2025\"/);",
+              "    pm.expect(pm.response.text()).to.include('<CharCode>USD</CharCode>');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Создать сотрудника Alex Practice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Alex Practice\",\n  \"salary\": \"55000\",\n  \"age\": \"24\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "https://dummy.restapiexample.com/api/v1/create"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API вернул созданного сотрудника', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql('success');",
+              "    pm.expect(response.data).to.have.property('id');",
+              "    pm.expect(response.data.name).to.eql('Alex Practice');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Создать сотрудника Nina Practice",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Nina Practice\",\n  \"salary\": \"68000\",\n  \"age\": \"28\"\n}",
+          "options": { "raw": { "language": "json" } }
+        },
+        "url": "https://dummy.restapiexample.com/api/v1/create"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('API вернул созданного сотрудника', function () {",
+              "    pm.expect(pm.response.code).to.be.oneOf([200, 201]);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql('success');",
+              "    pm.expect(response.data).to.have.property('id');",
+              "    pm.expect(response.data.name).to.eql('Nina Practice');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Получить список сотрудников",
+      "request": {
+        "method": "GET",
+        "header": [
+          { "key": "Accept", "value": "application/json" }
+        ],
+        "url": "https://dummy.restapiexample.com/api/v1/employees"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Список сотрудников получен', function () {",
+              "    pm.response.to.have.status(200);",
+              "    const response = pm.response.json();",
+              "    pm.expect(response.status).to.eql('success');",
+              "    pm.expect(response.data).to.be.an('array');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}
